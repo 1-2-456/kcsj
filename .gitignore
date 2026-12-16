@@ -1,0 +1,11 @@
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.env
+*.log
+server/uploads/
+*.bak_*
+*.backup*
+.trae-html-share-packages/
+.screenshots/

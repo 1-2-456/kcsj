@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "title": "偏爱心动轨迹",
+    "version": "0.1.0",
+    "note": "全角色数据。female 角色为男生视角可攻略对象，male 角色为女生视角可攻略对象；targetFor 表示可攻略该角色的玩家性别。"
+  },
+  "characters": [
+    {
+      "id": "jiangling",
+      "name": "江玲",
+      "gender": "female",
+      "targetFor": "male",
+      "avatar": "assets/avatar/jiangling.png",
+      "description": "心动小屋的甜品担当，笑起来有浅浅的梨涡，总能用一块刚出炉的蛋糕化解所有尴尬。",
+      "personality": "温柔知性 · 慢热",
+      "themeColor": "#c9778f"
+    },
+    {
+      "id": "linwanhe",
+      "name": "林晚禾",
+      "gender": "female",
+      "targetFor": "male",
+      "avatar": "assets/avatar/linwanhe.png",
+      "description": "夜色电台的主播，声音低柔，习惯把没说出口的心事写进深夜歌单里。",
+      "personality": "清冷文艺 · 细腻",
+      "themeColor": "#8578a8"
+    },
+    {
+      "id": "chuzhao",
+      "name": "楚昭",
+      "gender": "female",
+      "targetFor": "male",
+      "avatar": "assets/avatar/chuzhao.png",
+      "description": "户外运动博主，直球又热烈，喜欢一个人的时候，全世界都能看出来。",
+      "personality": "元气直球 · 护短",
+      "themeColor": "#d2835f"
+    },
+    {
+      "id": "bailing",
+      "name": "白伶",
+      "gender": "female",
+      "targetFor": "male",
+      "avatar": "assets/avatar/bailing.png",
+      "description": "独立乐队的键盘手，嘴硬心软，在舞台上很酷，私下却会为一句夸奖红耳朵。",
+      "personality": "傲娇酷飒 · 反差",
+      "themeColor": "#5f8f8f"
+    },
+    {
+      "id": "zhangbiao",
+      "name": "张标",
+      "gender": "male",
+      "targetFor": "female",
+      "avatar": "assets/avatar/zhangbiao.png",
+      "description": "心动小屋的常驻主厨，做事利落，习惯用一日三餐照顾身边所有人。",
+      "personality": "沉稳可靠 · 行动派",
+      "themeColor": "#a97a58"
+    },
+    {
+      "id": "wangpengxiang",
+      "name": "王鹏翔",
+      "gender": "male",
+      "targetFor": "female",
+      "avatar": "assets/avatar/wangpengxiang.png",
+      "description": "篮球校队主力，阳光外向，笑起来像刚打完球的风。",
+      "personality": "阳光热血 · 少年感",
+      "themeColor": "#6c86b4"
+    },
+    {
+      "id": "lihonglin",
+      "name": "李泓霖",
+      "gender": "male",
+      "targetFor": "female",
+      "avatar": "assets/avatar/lihonglin.png",
+      "description": "计算机系学霸，话少内敛，习惯用代码解决一切问题。",
+      "personality": "清冷理性 · 外冷内热",
+      "themeColor": "#b9824b"
+    },
+    {
+      "id": "liangzhijie",
+      "name": "梁智杰",
+      "gender": "male",
+      "targetFor": "female",
+      "avatar": "assets/avatar/liangzhijie.png",
+      "description": "音乐系学长，温柔细腻，习惯把心事写进旋律里。",
+      "personality": "温柔文艺 · 浪漫细腻",
+      "themeColor": "#5f9370"
+    }
+  ]
+}

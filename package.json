@@ -1,0 +1,15 @@
+{
+  "name": "kcsj-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "偏爱心动轨迹 —— 前端静态页面与自动化测试",
+  "scripts": {
+    "test:front": "vitest run",
+    "check:story": "node scripts/check-story-sync.js",
+    "check:ending": "node scripts/check-ending-thresholds.js"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0",
+    "vitest": "^3.2.7"
+  }
+}

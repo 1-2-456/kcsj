@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffe9f0" />
+  <meta name="description" content="心动信号簿 —— 纯前端恋爱养成游戏原型。" />
+  <title>心动信号簿 · 星榆小屋</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- ==================== 登录 / 注册启动页 ==================== -->
+    <section class="screen screen--auth is-active" id="screen-auth" aria-labelledby="authTitle">
+      <div class="auth-decor" aria-hidden="true">
+        <span class="glow glow--one"></span>
+        <span class="glow glow--two"></span>
+        <span class="auth-petal auth-petal--one"></span>
+        <span class="auth-petal auth-petal--two"></span>
+        <span class="auth-petal auth-petal--three"></span>
+      </div>
+
+      <div class="auth-card">
+        <header class="auth-head">
+          <p class="page-eyebrow">HEARTBEAT TRACE</p>
+          <h1 class="page-title auth-title" id="authTitle">心动信号簿</h1>
+          <p class="auth-subtitle">登录账号，把每一次心动都好好收藏</p>
+        </header>
+
+        <div class="auth-tabs" role="tablist" aria-label="登录或注册">
+          <button
+            class="auth-tab is-active"
+            id="loginTab"
+            type="button"
+            role="tab"
+            data-auth-tab="login"
+            aria-selected="true"
+            aria-controls="loginForm"
+          >登录</button>
+          <button
+            class="auth-tab"
+            id="registerTab"
+            type="button"
+            role="tab"
+            data-auth-tab="register"
+            aria-selected="false"
+            aria-controls="registerForm"
+          >注册</button>
+        </div>
+
+        <!-- 登录表单 -->
+        <form class="auth-form" id="loginForm" novalidate>
+          <label class="auth-field" for="loginUsername">
+            <span class="auth-label">用户名</span>
+            <input
+              id="loginUsername"
+              name="username"
+              type="text"
+              maxlength="20"
+              autocomplete="username"
+              placeholder="请输入用户名"
+            />
+          </label>
+          <label class="auth-field" for="loginPassword">
+            <span class="auth-label">密码</span>
+            <input
+              id="loginPassword"
+              name="password"
+              type="password"
+              maxlength="20"
+              autocomplete="current-password"
+              placeholder="请输入密码"
+            />
+          </label>
+          <p class="auth-message" id="loginMessage" role="status" aria-live="polite" hidden></p>
+          <button class="btn btn--primary auth-submit" id="loginSubmit" type="submit">登录</button>
+          <button class="btn auth-guest" id="guestBtn" type="button">游客模式进入</button>
+        </form>
+
+        <!-- 注册表单 -->
+        <form class="auth-form" id="registerForm" novalidate hidden>
+          <label class="auth-field" for="registerUsername">
+            <span class="auth-label">用户名</span>
+            <input
+              id="registerUsername"
+              name="username"
+              type="text"
+              maxlength="20"
+              autocomplete="username"
+              placeholder="2-20 位用户名"
+            />
+          </label>
+          <label class="auth-field" for="registerPassword">
+            <span class="auth-label">密码</span>
+            <input
+              id="registerPassword"
+              name="password"
+              type="password"
+              maxlength="20"
+              autocomplete="new-password"
+              placeholder="6-20 位密码"
+            />
+          </label>
+          <label class="auth-field" for="registerConfirm">
+            <span class="auth-label">确认密码</span>
+            <input
+              id="registerConfirm"
+              name="confirm"
+              type="password"
+              maxlength="20"
+              autocomplete="new-password"
+              placeholder="请再次输入密码"
+            />
+          </label>
+          <p class="auth-message" id="registerMessage" role="status" aria-live="polite" hidden></p>
+          <button class="btn btn--primary auth-submit" id="registerSubmit" type="submit">立即注册</button>
+        </form>
+
+        <p class="auth-footnote">游客进度保存在本机，登录后可同步到账号</p>
+      </div>
+    </section>
+
+    <!-- ==================== 主菜单页 ==================== -->
+    <section class="screen screen--menu" id="screen-menu" aria-labelledby="menuTitle">
+      <!-- 登录状态 / 游客标识 -->
+      <div class="account-bar" id="accountBar" hidden>
+        <span class="account-welcome" id="accountWelcome"></span>
+        <span class="account-divider" id="accountDivider" aria-hidden="true">|</span>
+        <button class="account-action" id="logoutBtn" type="button">退出登录</button>
+        <button class="account-action" id="accountLoginBtn" type="button" hidden>登录账号</button>
+      </div>
+      <!-- 背景装饰（纯 CSS，无图片依赖） -->
+      <div class="menu-decor" aria-hidden="true">
+        <span class="glow glow--one"></span>
+        <span class="glow glow--two"></span>
+        <span class="glow glow--three"></span>
+        <span class="petal petal--one"></span>
+        <span class="petal petal--two"></span>
+        <span class="petal petal--three"></span>
+        <span class="petal petal--four"></span>
+        <!-- 15 枚缓慢漂浮的柔光粒子 -->
+        <span class="menu-particle" style="--x: 6%; --y: 16%; --s: 14px; --o: 0.3; --dur: 26s; --delay: -4s; --dy: -30px"></span>
+        <span class="menu-particle" style="--x: 18%; --y: 34%; --s: 8px; --o: 0.22; --dur: 32s; --delay: -10s; --dy: -22px"></span>
+        <span class="menu-particle" style="--x: 30%; --y: 10%; --s: 10px; --o: 0.26; --dur: 24s; --delay: -6s; --dy: -26px"></span>
+        <span class="menu-particle" style="--x: 44%; --y: 22%; --s: 7px; --o: 0.2; --dur: 30s; --delay: -14s; --dy: -18px"></span>
+        <span class="menu-particle" style="--x: 58%; --y: 12%; --s: 12px; --o: 0.34; --dur: 28s; --delay: -8s; --dy: -34px"></span>
+        <span class="menu-particle" style="--x: 72%; --y: 26%; --s: 9px; --o: 0.24; --dur: 34s; --delay: -16s; --dy: -24px"></span>
+        <span class="menu-particle" style="--x: 86%; --y: 14%; --s: 16px; --o: 0.38; --dur: 25s; --delay: -3s; --dy: -40px"></span>
+        <span class="menu-particle" style="--x: 92%; --y: 42%; --s: 11px; --o: 0.28; --dur: 29s; --delay: -12s; --dy: -28px"></span>
+        <span class="menu-particle" style="--x: 80%; --y: 58%; --s: 7px; --o: 0.21; --dur: 36s; --delay: -5s; --dy: -20px"></span>
+        <span class="menu-particle" style="--x: 66%; --y: 74%; --s: 13px; --o: 0.32; --dur: 27s; --delay: -9s; --dy: -32px"></span>
+        <span class="menu-particle" style="--x: 52%; --y: 88%; --s: 9px; --o: 0.23; --dur: 33s; --delay: -18s; --dy: -24px"></span>
+        <span class="menu-particle" style="--x: 36%; --y: 78%; --s: 15px; --o: 0.36; --dur: 26s; --delay: -7s; --dy: -36px"></span>
+        <span class="menu-particle" style="--x: 22%; --y: 62%; --s: 8px; --o: 0.22; --dur: 31s; --delay: -15s; --dy: -20px"></span>
+        <span class="menu-particle" style="--x: 10%; --y: 84%; --s: 12px; --o: 0.3; --dur: 28s; --delay: -11s; --dy: -30px"></span>
+        <span class="menu-particle" style="--x: 8%; --y: 48%; --s: 6px; --o: 0.2; --dur: 35s; --delay: -2s; --dy: -16px"></span>
+      </div>
+
+      <div class="menu-content">
+        <p class="menu-eyebrow">HEARTBEAT TRACE</p>
+        <h1 class="menu-title" id="menuTitle">心动信号簿</h1>
+        <p class="menu-subtitle">
+          <span class="menu-subtitle-line" aria-hidden="true"></span>
+          <span class="menu-subtitle-text">星榆小屋 · 心动信号观测中</span>
+          <span class="menu-subtitle-line menu-subtitle-line--right" aria-hidden="true"></span>
+        </p>
+
+        <div class="menu-actions">
+          <button class="btn btn--primary" type="button" data-action="start">
+            <span class="btn-content">
+              <span class="btn-icon" aria-hidden="true">♡</span>
+              <span class="btn-label">开始游戏</span>
+            </span>
+          </button>
+          <button class="btn" type="button" data-action="continue">
+            <span class="btn-content">
+              <span class="btn-icon" aria-hidden="true">📂&#xFE0E;</span>
+              <span class="btn-label">继续游戏</span>
+            </span>
+          </button>
+          <button class="btn" type="button" data-action="gallery">
+            <span class="btn-content">
+              <span class="btn-icon" aria-hidden="true">👥&#xFE0E;</span>
+              <span class="btn-label">角色图鉴</span>
+            </span>
+          </button>
+          <button class="btn" type="button" data-action="settings">
+            <span class="btn-content">
+              <span class="btn-icon" aria-hidden="true">⚙&#xFE0E;</span>
+              <span class="btn-label">游戏设置</span>
+            </span>
+          </button>
+        </div>
+
+        <p class="menu-footnote">
+          <span class="menu-footnote-heart" aria-hidden="true">♡</span>
+          <span class="menu-footnote-text">8 位心动嘉宾 · 4 种心动可能</span>
+          <span class="menu-footnote-heart" aria-hidden="true">♡</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== 性别与姓名创建页 ==================== -->
+    <section class="screen screen--form" id="screen-create" aria-labelledby="createTitle">
+      <div class="create-panel">
+        <header class="create-head">
+          <button class="back-btn" type="button" data-nav="menu">
+            <span aria-hidden="true">‹</span> 返回主菜单
+          </button>
+          <p class="page-eyebrow">CREATE YOUR PROFILE</p>
+          <h2 class="page-title" id="createTitle">创建你的心动身份</h2>
+          <p class="page-desc">选择性别后，将遇见专属的四位心动嘉宾</p>
+
+          <!-- 两步进度：选择性别 → 选择形象 -->
+          <div class="create-progress" id="createProgress" aria-label="创建流程">
+            <div class="create-progress-track" aria-hidden="true">
+              <span class="create-progress-fill"></span>
+            </div>
+            <ol class="create-progress-steps">
+              <li class="create-progress-step is-active" data-step="1" aria-current="step">
+                <span class="create-progress-dot" aria-hidden="true">1</span>
+                <span class="create-progress-copy">
+                  <strong class="create-progress-label">选择性别</strong>
+                  <span class="create-progress-tag">STEP 1</span>
+                </span>
+              </li>
+              <li class="create-progress-step" data-step="2">
+                <span class="create-progress-dot" aria-hidden="true">2</span>
+                <span class="create-progress-copy">
+                  <strong class="create-progress-label">选择形象</strong>
+                  <span class="create-progress-tag">STEP 2</span>
+                </span>
+              </li>
+            </ol>
+          </div>
+        </header>
+
+        <!-- 第一步：选择性别 -->
+        <div class="step-block">
+          <div class="gender-options" role="group" aria-label="选择玩家性别">
+            <button class="gender-card" type="button" data-gender="male" aria-pressed="false">
+              <span class="gender-symbol" aria-hidden="true">♂</span>
+              <span class="gender-copy">
+                <strong>男生</strong>
+                <small>攻略四位女生</small>
+              </span>
+              <span class="gender-check" aria-hidden="true"></span>
+            </button>
+            <button class="gender-card" type="button" data-gender="female" aria-pressed="false">
+              <span class="gender-symbol" aria-hidden="true">♀</span>
+              <span class="gender-copy">
+                <strong>女生</strong>
+                <small>攻略四位男生</small>
+              </span>
+              <span class="gender-check" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 第二步：选择形象并输入姓名（选择性别后出现） -->
+        <div class="step-block name-step" id="nameStep" hidden>
+          <!-- 3 套玩家预设形象（由 JS 按性别渲染） -->
+          <div class="avatar-picker" id="avatarPicker" role="group" aria-label="选择玩家形象"></div>
+
+          <!-- 可选：上传自定义头像 -->
+          <div class="avatar-upload" id="avatarUploadPanel">
+            <span class="avatar-upload-preview" id="avatarUploadPreview">
+              <span class="avatar-upload-placeholder" id="avatarUploadPlaceholder" aria-hidden="true">＋</span>
+              <img id="avatarUploadImage" alt="自定义头像预览" hidden />
+            </span>
+            <div class="avatar-upload-body">
+              <div class="avatar-upload-head">
+                <strong>自定义头像</strong>
+                <span class="avatar-upload-badge">可选</span>
+              </div>
+              <p class="avatar-upload-hint" id="avatarUploadHint">支持 JPG / PNG / WebP，最大 5MB</p>
+              <p class="avatar-upload-status" id="avatarUploadStatus" role="status" hidden></p>
+            </div>
+            <button class="avatar-upload-btn" type="button" id="avatarUploadBtn">选择图片</button>
+            <input
+              id="avatarFileInput"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              hidden
+            />
+          </div>
+
+          <label class="field-label" for="playerNameInput">你的名字</label>
+          <div class="name-field">
+            <span class="name-field-icon" aria-hidden="true">♡</span>
+            <input
+              id="playerNameInput"
+              type="text"
+              placeholder="请输入你的名字"
+              autocomplete="off"
+              spellcheck="false"
+              aria-describedby="nameHint nameError"
+            />
+            <span class="name-counter"><span id="nameCount">0</span>/10</span>
+          </div>
+          <p class="field-hint" id="nameHint">姓名长度需为 2-10 个中/英文字符</p>
+          <p class="field-error" id="nameError" role="alert" hidden></p>
+
+          <div class="create-actions">
+            <button class="btn btn--primary" type="button" id="confirmCreateBtn" disabled>进入心动小屋</button>
+          </div>
+
+          <!-- 返回上一步：统一下沉到步骤区左下角 -->
+          <button class="step-back-btn" type="button" id="stepBackBtn">
+            <span aria-hidden="true">‹</span> 返回上一步
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 游戏主界面 ==================== -->
+    <section class="screen screen--game" id="screen-game" aria-label="游戏主界面">
+      <div class="game-scene" id="gameScene" data-scene="default">
+        <!-- 双背景图层：切换时交叉淡入淡出 0.5s -->
+        <div class="scene-bg" aria-hidden="true">
+          <div class="scene-bg-layer" id="sceneBgA"></div>
+          <div class="scene-bg-layer" id="sceneBgB"></div>
+          <div class="scene-bg-overlay"></div>
+        </div>
+
+        <!-- 角色立绘层：左右站位，说话者高亮 -->
+        <div class="character-layer" id="characterLayerA" aria-hidden="true"></div>
+        <div class="character-layer" id="characterLayerB" aria-hidden="true"></div>
+
+        <!-- 顶部信息与菜单 -->
+        <div class="game-topbar">
+          <div class="player-badge" id="gamePlayerBadge">
+            <img class="player-badge-avatar" id="gamePlayerAvatar" alt="" hidden />
+            <span id="gamePlayerBadgeText">旅人</span>
+          </div>
+          <div class="game-menu-wrap">
+            <button
+              class="menu-toggle"
+              id="gameMenuBtn"
+              type="button"
+              aria-haspopup="true"
+              aria-expanded="false"
+              aria-controls="gameMenuPanel"
+            >
+              菜单
+            </button>
+            <div class="game-menu" id="gameMenuPanel" hidden>
+              <button type="button" data-game-action="dates">约会邀约</button>
+              <button type="button" data-game-action="exclusive-dates">偏爱约会</button>
+              <button type="button" data-game-action="messages">心动短信</button>
+              <button type="button" data-game-action="events">日常事件</button>
+              <button type="button" data-game-action="save">存档</button>
+              <button type="button" data-game-action="load">读档</button>
+              <button type="button" data-game-action="home">返回主菜单</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 背景占位区（background 字段驱动场景色调，预留场景图接口） -->
+        <div class="scene-placeholder" aria-hidden="true">
+          <span class="scene-label" id="sceneLabel">星榆心动小屋 · 玄关</span>
+        </div>
+
+        <!-- 底部半透明对话框 -->
+        <div class="dialogue-box" id="dialogueBox">
+          <!-- 预留：玩家内心独白头像接口（默认隐藏，可由剧情扩展调用 UI.showMonologueAvatar） -->
+          <div class="dialogue-monologue-avatar" id="dialogueMonologueAvatar" hidden>
+            <img id="dialogueMonologueAvatarImg" alt="" />
+          </div>
+          <h2 class="dialogue-name" id="dialogueName">
+            <span class="dialogue-avatar" id="dialogueAvatar" hidden>
+              <img id="dialogueAvatarImg" alt="" />
+            </span>
+            <span class="dialogue-speaker" id="dialogueSpeaker">旁白</span>
+            <span class="first-meet-tag" id="firstMeetTag" hidden>【初次见面】</span>
+          </h2>
+          <p class="dialogue-text" id="dialogueText">
+            <span class="dialogue-content" id="dialogueContent"></span><span class="type-cursor" aria-hidden="true"></span>
+          </p>
+          <!-- 剧情选项（有 options 的节点在对话结束后显示） -->
+          <div class="dialogue-options" id="dialogueOptions" role="group" aria-label="剧情选项" hidden></div>
+
+          <!-- 对话辅助：自动播放 / 已读快进 / 回溯 -->
+          <div class="dialogue-toolbar" id="dialogueToolbar" role="group" aria-label="对话辅助功能">
+            <button class="dialogue-tool" id="autoPlayBtn" type="button" aria-pressed="false" title="自动播放">
+              <span class="dialogue-tool-icon" aria-hidden="true">▶</span>
+              <span class="dialogue-tool-label">自动</span>
+            </button>
+            <button class="dialogue-tool" id="dialogueSkipBtn" type="button" title="长按快进已读剧情">
+              <span class="dialogue-tool-icon" aria-hidden="true">≫</span>
+              <span class="dialogue-tool-label">快进</span>
+            </button>
+            <button class="dialogue-tool" id="dialogueHistoryBtn" type="button" title="查看对话回溯">
+              <span class="dialogue-tool-icon" aria-hidden="true">☰</span>
+              <span class="dialogue-tool-label">回溯</span>
+            </button>
+          </div>
+
+          <button class="dialogue-next" id="dialogueNext" type="button">
+            点击继续 <span aria-hidden="true">›</span>
+          </button>
+        </div>
+
+        <!-- 对话回溯：仅查看，不回退剧情 -->
+        <div class="dialogue-history" id="dialogueHistory" role="dialog" aria-modal="true" aria-labelledby="dialogueHistoryTitle" hidden>
+          <div class="dialogue-history-card">
+            <div class="dialogue-history-head">
+              <div>
+                <p class="dialogue-history-eyebrow">DIALOGUE LOG</p>
+                <h2 class="dialogue-history-title" id="dialogueHistoryTitle">对话回溯</h2>
+              </div>
+              <button class="dialogue-history-close" id="dialogueHistoryClose" type="button" aria-label="关闭">×</button>
+            </div>
+            <div class="dialogue-history-list" id="dialogueHistoryList"></div>
+          </div>
+        </div>
+
+        <!-- 偏爱抉择：全屏变暗 + 中央标题 + 4 张角色卡片 -->
+        <div
+          class="favor-stage"
+          id="favorStage"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="favorTitle"
+          hidden
+        >
+          <div class="favor-stage-inner">
+            <p class="favor-stage-eyebrow">FAVOR CHOICE</p>
+            <h2 class="favor-stage-title" id="favorTitle">初次心动短信</h2>
+            <p class="favor-stage-desc" id="favorDesc"></p>
+            <p class="favor-stage-note" id="favorNote"></p>
+            <div class="favor-cards" id="favorCards" role="group" aria-label="偏爱选项"></div>
+            <p class="favor-stage-tip">选择后，你的偏爱将被记录</p>
+          </div>
+        </div>
+
+        <!-- 偏爱选择后的全屏确认 -->
+        <div class="favor-confirm" id="favorConfirm" role="status" aria-live="polite" hidden>
+          <div class="favor-confirm-inner">
+            <p class="favor-confirm-eyebrow" id="favorConfirmTitle">初次心动短信</p>
+            <p class="favor-confirm-text">你已将偏爱投向 <strong id="favorConfirmName"></strong></p>
+          </div>
+        </div>
+
+        <!-- 结局展示 -->
+        <div class="ending-stage" id="endingStage" role="dialog" aria-modal="true" aria-labelledby="endingStageTitle" hidden>
+          <div class="ending-stage-inner">
+            <p class="ending-stage-eyebrow" id="endingStageType">ENDING · HE</p>
+            <h2 class="ending-stage-title" id="endingStageTitle"></h2>
+            <p class="ending-stage-desc" id="endingStageDesc"></p>
+            <p class="ending-unlocked">结局已解锁</p>
+            <button class="btn btn--primary" id="endingCloseBtn" type="button">返回主菜单</button>
+          </div>
+        </div>
+
+        <!-- 日常随机事件 -->
+        <div class="daily-event" id="dailyEvent" role="dialog" aria-modal="true" aria-labelledby="dailyEventTitle" hidden>
+          <div class="daily-event-card">
+            <div class="daily-event-visual" id="dailyEventVisual">
+              <span class="daily-event-scene" id="dailyEventScene">心动小屋</span>
+              <span class="daily-event-avatar" id="dailyEventAvatar" hidden>
+                <img id="dailyEventAvatarImg" alt="" />
+              </span>
+            </div>
+            <div class="daily-event-body">
+              <p class="daily-event-eyebrow">DAILY MOMENT</p>
+              <h2 class="daily-event-title" id="dailyEventTitle">今日日常</h2>
+              <p class="daily-event-speaker" id="dailyEventSpeaker">旁白</p>
+              <p class="daily-event-text" id="dailyEventText"></p>
+              <p class="daily-event-favor" id="dailyEventFavor" hidden></p>
+              <button class="btn btn--primary" id="dailyEventClose" type="button">收下这份日常</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 角色图鉴页 ==================== -->
+    <section class="screen screen--page" id="screen-gallery" aria-labelledby="galleryTitle">
+      <div class="page-shell">
+        <header class="page-header">
+          <div class="page-topbar">
+            <button class="back-btn" type="button" data-nav="menu">
+              <span aria-hidden="true">‹</span> 返回主菜单
+            </button>
+            <div class="gallery-player" id="galleryPlayer" hidden>
+              <span class="gallery-player-avatar">
+                <img id="galleryPlayerAvatar" alt="" />
+              </span>
+              <span class="gallery-player-copy">
+                <strong id="galleryPlayerName"></strong>
+                <small id="galleryPlayerMeta"></small>
+              </span>
+            </div>
+          </div>
+          <div class="page-heading">
+            <p class="page-eyebrow">CHARACTER &amp; COLLECTION</p>
+            <h2 class="page-title" id="galleryTitle">角色图鉴</h2>
+            <p class="page-desc" id="gallerySubtitle">根据你的视角，查看专属心动嘉宾</p>
+          </div>
+
+          <!-- 男 / 女嘉宾切换 -->
+          <div class="gallery-gender-row" id="galleryGenderRow" role="tablist" aria-label="切换嘉宾性别">
+            <button
+              class="gallery-gender-tab"
+              type="button"
+              role="tab"
+              data-gallery-gender="male"
+              aria-selected="false"
+            >男嘉宾</button>
+            <button
+              class="gallery-gender-tab is-active"
+              type="button"
+              role="tab"
+              data-gallery-gender="female"
+              aria-selected="true"
+            >女嘉宾</button>
+          </div>
+
+          <!-- 总收集进度 -->
+          <div class="collection-overview" id="collectionOverview" hidden>
+            <div class="collection-overview-head">
+              <div class="collection-overview-copy">
+                <span class="collection-overview-label">总收集进度</span>
+                <strong class="collection-overview-value" id="collectionTotalPercent">0%</strong>
+                <span class="collection-overview-count" id="collectionTotalCount">0 / 0</span>
+              </div>
+              <span class="collection-badge" id="collectionBadge" hidden>全收集达成</span>
+            </div>
+            <div class="collection-overview-track">
+              <span class="collection-overview-fill" id="collectionTotalFill"></span>
+            </div>
+          </div>
+
+          <!-- 一级导航 -->
+          <nav class="gallery-primary-tabs" role="tablist" aria-label="图鉴分类">
+            <button class="gallery-primary-tab is-active" type="button" role="tab" data-gallery-view="characters" aria-selected="true">角色图鉴</button>
+            <button class="gallery-primary-tab" type="button" role="tab" data-gallery-view="collection" aria-selected="false">收集图鉴</button>
+            <button class="gallery-primary-tab" type="button" role="tab" data-gallery-view="dashboard" aria-selected="false">数据看板</button>
+          </nav>
+        </header>
+
+        <!-- 角色图鉴视图 -->
+        <div class="gallery-view" id="galleryCharactersView">
+          <!-- 未创建角色时的提示 -->
+          <div class="gallery-empty" id="galleryEmpty" hidden>
+            <span class="empty-mark" aria-hidden="true">♡</span>
+            <p>请先开始游戏创建角色</p>
+            <button class="btn btn--primary" type="button" data-nav="create">去创建角色</button>
+          </div>
+
+          <!-- 角色卡片列表（由 JS 渲染） -->
+          <div class="gallery-grid" id="galleryGrid"></div>
+        </div>
+
+        <!-- 收集图鉴视图 -->
+        <div class="gallery-view" id="galleryCollectionView" hidden>
+          <div class="collection-progress-list" id="collectionProgressList"></div>
+
+          <div class="collection-tabs" role="tablist" aria-label="收集图鉴页签">
+            <button class="collection-tab is-active" type="button" role="tab" data-collection-tab="endings" aria-selected="true">结局全览</button>
+            <button class="collection-tab" type="button" role="tab" data-collection-tab="cg" aria-selected="false">回忆CG</button>
+            <button class="collection-tab" type="button" role="tab" data-collection-tab="diary" aria-selected="false">心动日记</button>
+          </div>
+
+          <div class="collection-panel" id="collectionPanel"></div>
+        </div>
+
+        <!-- 数据看板视图 -->
+        <div class="gallery-view" id="galleryDashboardView" role="tabpanel" aria-label="数据看板" hidden>
+          <div class="dashboard-toolbar">
+            <span class="dashboard-sync" id="dashboardSyncHint">数据来自本地存档与收集记录</span>
+            <button class="dashboard-refresh" type="button" id="dashboardRefreshBtn">
+              <span aria-hidden="true">↻</span> 刷新数据
+            </button>
+          </div>
+
+          <div class="dashboard-grid">
+            <!-- 好感度雷达图 -->
+            <article class="dashboard-card">
+              <header class="dashboard-card-head">
+                <div>
+                  <p class="dashboard-card-eyebrow">FAVOR RADAR</p>
+                  <h3 class="dashboard-card-title">角色好感度</h3>
+                </div>
+                <span class="dashboard-card-tag" id="dashboardFavorTag">女嘉宾</span>
+              </header>
+              <div class="dashboard-canvas-wrap">
+                <canvas id="dashboardFavorChart" role="img" aria-label="角色好感度雷达图"></canvas>
+              </div>
+              <p class="dashboard-card-foot" id="dashboardFavorFoot">当前视角 4 位心动嘉宾的好感对比</p>
+            </article>
+
+            <!-- 收集进度环形图 -->
+            <article class="dashboard-card">
+              <header class="dashboard-card-head">
+                <div>
+                  <p class="dashboard-card-eyebrow">COLLECTION PROGRESS</p>
+                  <h3 class="dashboard-card-title">收集进度</h3>
+                </div>
+                <span class="dashboard-card-tag" id="dashboardCollectionTag">女嘉宾</span>
+              </header>
+              <div class="dashboard-canvas-wrap dashboard-canvas-wrap--donut">
+                <canvas id="dashboardCollectionChart" role="img" aria-label="收集进度环形图"></canvas>
+                <div class="dashboard-donut-center">
+                  <strong id="dashboardDonutPercent">0%</strong>
+                  <span>总收集进度</span>
+                </div>
+              </div>
+              <div class="dashboard-legend" id="dashboardLegend"></div>
+            </article>
+
+            <!-- 章节推进柱状图 -->
+            <article class="dashboard-card dashboard-card--wide">
+              <header class="dashboard-card-head">
+                <div>
+                  <p class="dashboard-card-eyebrow">CHAPTER PROGRESS</p>
+                  <h3 class="dashboard-card-title">章节推进</h3>
+                </div>
+                <span class="dashboard-card-tag">主线剧情</span>
+              </header>
+              <div class="dashboard-canvas-wrap">
+                <canvas id="dashboardChapterChart" role="img" aria-label="章节进度柱状图"></canvas>
+              </div>
+              <p class="dashboard-card-foot" id="dashboardChapterFoot">按最近存档记录统计主线章节完成度</p>
+            </article>
+          </div>
+
+          <div class="dashboard-fallback" id="dashboardFallback" hidden>
+            <p>图表组件加载失败，请检查网络后刷新页面重试。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 游戏设置页 ==================== -->
+    <section class="screen screen--page" id="screen-settings" aria-labelledby="settingsTitle">
+      <div class="page-shell page-shell--narrow">
+        <header class="page-header">
+          <button class="back-btn" type="button" data-nav="menu">
+            <span aria-hidden="true">‹</span> 返回主菜单
+          </button>
+          <div class="page-heading">
+            <p class="page-eyebrow">SETTINGS</p>
+            <h2 class="page-title" id="settingsTitle">游戏设置</h2>
+            <p class="page-desc">调整体验偏好，设置会自动保存在本机</p>
+          </div>
+        </header>
+
+        <div class="settings-card">
+          <div class="setting-row">
+            <div class="setting-copy">
+              <strong>对话框字号</strong>
+              <p>调整游戏内对话文字的大小</p>
+            </div>
+            <div class="segmented" id="textSizeControl" role="group" aria-label="对话框字号">
+              <button type="button" data-text-size="standard" class="is-active">标准</button>
+              <button type="button" data-text-size="large">大</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-copy">
+              <strong>文字速度</strong>
+              <p>调整剧情逐字显示的速度</p>
+            </div>
+            <div class="segmented" id="textSpeedControl" role="group" aria-label="文字速度">
+              <button type="button" data-text-speed="slow">慢</button>
+              <button type="button" data-text-speed="normal" class="is-active">标准</button>
+              <button type="button" data-text-speed="fast">快</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-copy">
+              <strong>自动播放速度</strong>
+              <p>调整自动播放时每句对话的停留时间</p>
+            </div>
+            <div class="segmented" id="autoSpeedControl" role="group" aria-label="自动播放速度">
+              <button type="button" data-auto-speed="slow">慢</button>
+              <button type="button" data-auto-speed="normal" class="is-active">标准</button>
+              <button type="button" data-auto-speed="fast">快</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-copy">
+              <strong>动态效果</strong>
+              <p>控制场景柔光、光斑漂浮与立绘呼吸动效</p>
+            </div>
+            <button
+              class="switch is-on"
+              id="motionToggle"
+              type="button"
+              role="switch"
+              aria-checked="true"
+              aria-label="动态效果开关"
+            >
+              <span class="switch-knob" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-copy">
+              <strong>音效</strong>
+              <p>控制背景音乐与交互音效</p>
+            </div>
+            <button
+              class="switch is-on"
+              id="soundToggle"
+              type="button"
+              role="switch"
+              aria-checked="true"
+              aria-label="音效开关"
+            >
+              <span class="switch-knob" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-copy">
+              <strong>导出游戏数据</strong>
+              <p>导出玩家、好感度、结局、选择历史与统计为 CSV</p>
+            </div>
+            <button class="btn btn--ghost btn--small" type="button" id="exportDataBtn">导出数据</button>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-copy">
+              <strong>本地数据</strong>
+              <p>清除玩家信息、游戏存档与设置</p>
+            </div>
+            <button class="btn btn--ghost btn--small" type="button" id="resetDataBtn">清除数据</button>
+          </div>
+
+          <div class="setting-row setting-row--static">
+            <div class="setting-copy">
+              <strong>关于</strong>
+              <p>《心动信号簿》v0.1.0 · 纯前端原型</p>
+            </div>
+            <span class="settings-tag">DEMO</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 小屋自由活动 ==================== -->
+    <section class="screen screen--page screen--activity" id="screen-activity" aria-labelledby="activityTitle">
+      <div class="page-shell">
+        <header class="page-header">
+          <div class="page-heading">
+            <p class="page-eyebrow">FREE TIME</p>
+            <h2 class="page-title" id="activityTitle">小屋自由活动</h2>
+            <p class="page-desc">今天想去哪里走走？每个场景都会遇见不同的人。</p>
+          </div>
+        </header>
+
+        <div class="activity-grid" id="activityGrid">
+          <button class="activity-card activity-card--living" type="button" data-activity-scene="living_room">
+            <span class="activity-card-media" aria-hidden="true"></span>
+            <span class="activity-card-body">
+              <strong>小屋客厅</strong>
+              <small>暖灯、沙发与没说完的话</small>
+              <span class="activity-card-people" data-activity-people="living_room"></span>
+            </span>
+          </button>
+          <button class="activity-card activity-card--kitchen" type="button" data-activity-scene="kitchen">
+            <span class="activity-card-media" aria-hidden="true"></span>
+            <span class="activity-card-body">
+              <strong>开放式厨房</strong>
+              <small>甜香与并肩忙碌的傍晚</small>
+              <span class="activity-card-people" data-activity-people="kitchen"></span>
+            </span>
+          </button>
+          <button class="activity-card activity-card--balcony" type="button" data-activity-scene="balcony">
+            <span class="activity-card-media" aria-hidden="true"></span>
+            <span class="activity-card-body">
+              <strong>观景阳台</strong>
+              <small>晚风、灯火与靠得很近的影子</small>
+              <span class="activity-card-people" data-activity-people="balcony"></span>
+            </span>
+          </button>
+          <button class="activity-card activity-card--garden" type="button" data-activity-scene="garden">
+            <span class="activity-card-media" aria-hidden="true"></span>
+            <span class="activity-card-body">
+              <strong>户外花园</strong>
+              <small>花香、路灯与走过花园的路</small>
+              <span class="activity-card-people" data-activity-people="garden"></span>
+            </span>
+          </button>
+        </div>
+
+        <div class="activity-footer">
+          <p class="activity-remaining" id="activityRemaining">今日剩余行动次数：1</p>
+          <p class="activity-hint">选择一张场景卡片，开启今天的专属互动</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 每日心动短信 -->
+    <section class="screen screen--page screen--message" id="screen-message" aria-labelledby="messageTitle">
+      <div class="message-shell">
+        <header class="message-header">
+          <div class="message-heading">
+            <p class="page-eyebrow">DAILY HEART MESSAGE</p>
+            <h2 class="page-title" id="messageTitle">每日心动短信</h2>
+            <p class="page-desc" id="messageDayLabel">第 1 天 · 只属于今晚的心动</p>
+          </div>
+        </header>
+
+        <div class="message-board">
+          <section class="message-section message-section--received" aria-labelledby="messageReceivedTitle">
+            <div class="message-section-head">
+              <h3 id="messageReceivedTitle">我收到的短信</h3>
+              <span id="messageReceivedMeta">今日来信</span>
+            </div>
+            <div class="message-received" id="messageReceived"></div>
+          </section>
+
+          <section class="message-section message-section--reply" id="messageReplySection" aria-labelledby="messageReplyTitle" hidden>
+            <div class="message-section-head">
+              <h3 id="messageReplyTitle">回复这条短信</h3>
+              <span id="messageReplyStatus">今日可回复 1 次</span>
+            </div>
+            <div class="message-reply-target" id="messageReplyTarget"></div>
+            <div class="message-reply-wrap" id="messageReplyWrap" hidden></div>
+            <div class="message-reply-composer" id="messageReplyComposer">
+              <p class="message-label">选择回复内容</p>
+              <div class="message-options" id="messageReplyOptions"></div>
+              <button class="btn btn--primary message-send-btn" type="button" id="messageReplyBtn">回复心动短信</button>
+            </div>
+          </section>
+
+          <section class="message-section message-section--send" aria-labelledby="messageSendTitle">
+            <div class="message-section-head">
+              <h3 id="messageSendTitle">我要发送短信</h3>
+              <span id="messageSendStatus">今日可发送 1 次</span>
+            </div>
+            <div class="message-sent-wrap" id="messageSent" hidden></div>
+            <div class="message-composer" id="messageComposer">
+              <p class="message-label">选择收信人</p>
+              <div class="message-recipients" id="messageRecipients"></div>
+              <p class="message-label">选择短信内容</p>
+              <div class="message-options" id="messageOptions"></div>
+              <button class="btn btn--primary message-send-btn" type="button" id="messageSendBtn">发送心动短信</button>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- 底部操作栏：返回剧情 / 查看历史短信 -->
+      <div class="message-footer">
+        <button class="btn btn--ghost" type="button" id="messageBackBtn">
+          <span aria-hidden="true">‹</span> 返回剧情
+        </button>
+        <button class="message-history-btn" type="button" id="messageHistoryBtn">查看历史短信</button>
+      </div>
+
+      <div class="message-history-modal" id="messageHistoryModal" hidden>
+        <div class="message-history-card" role="dialog" aria-modal="true" aria-labelledby="messageHistoryTitle">
+          <div class="message-history-head">
+            <div>
+              <p class="page-eyebrow">MESSAGE ARCHIVE</p>
+              <h3 id="messageHistoryTitle">历史心动短信</h3>
+            </div>
+            <button class="save-modal-close" id="messageHistoryClose" type="button" aria-label="关闭">×</button>
+          </div>
+          <div class="message-history-list" id="messageHistoryList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 约会邀约 -->
+    <section class="screen screen--page screen--date" id="screen-date" aria-labelledby="dateTitle">
+      <div class="date-shell">
+        <header class="date-header">
+          <div class="date-heading">
+            <p class="page-eyebrow" id="dateEyebrow">DATE INVITATION</p>
+            <h2 class="page-title" id="dateTitle">约会邀约</h2>
+            <p class="page-desc" id="dateDesc">把偏爱变成一场只属于你们的约会。</p>
+          </div>
+          <div class="date-target" id="dateTarget"></div>
+        </header>
+
+        <div class="date-meta" id="dateMeta">第 1 周 · 本周可邀约 1 次</div>
+        <div class="date-grid" id="dateGrid"></div>
+
+        <div class="date-footer">
+          <button class="btn btn--ghost" type="button" id="dateBackBtn">
+            <span aria-hidden="true">‹</span> 返回剧情
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 好感度浮动提示（右上角） -->
+  <div class="favor-toast-layer" id="favorToastLayer" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- 存档 / 读档档位面板 -->
+  <div class="save-modal" id="saveModal" role="dialog" aria-modal="true" aria-labelledby="saveModalTitle" hidden>
+    <div class="save-modal-card">
+      <div class="save-modal-head">
+        <div>
+          <p class="save-modal-eyebrow">SAVE & LOAD</p>
+          <h2 class="save-modal-title" id="saveModalTitle">选择存档位</h2>
+        </div>
+        <button class="save-modal-close" id="saveModalClose" type="button" aria-label="关闭">×</button>
+      </div>
+      <div class="save-slots" id="saveSlots"></div>
+      <p class="save-modal-hint" id="saveModalHint">选择一个档位保存当前进度</p>
+    </div>
+  </div>
+
+  <!-- 存档覆盖 / 删除二次确认 -->
+  <div class="save-confirm" id="saveConfirm" role="dialog" aria-modal="true" aria-labelledby="saveConfirmTitle" hidden>
+    <div class="save-confirm-card">
+      <p class="save-confirm-eyebrow">CONFIRM</p>
+      <h2 class="save-confirm-title" id="saveConfirmTitle">确认操作</h2>
+      <p class="save-confirm-desc" id="saveConfirmDesc"></p>
+      <div class="save-confirm-actions">
+        <button class="btn btn--ghost" id="saveConfirmCancel" type="button">取消</button>
+        <button class="btn btn--primary" id="saveConfirmOk" type="button">确认</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 图鉴结局简介弹窗 -->
+  <div class="ending-detail" id="endingDetail" role="dialog" aria-modal="true" aria-labelledby="endingDetailTitle" hidden>
+    <div class="ending-detail-card">
+      <p class="ending-detail-eyebrow" id="endingDetailType">ENDING</p>
+      <h2 class="ending-detail-title" id="endingDetailTitle"></h2>
+      <p class="ending-detail-desc" id="endingDetailDesc"></p>
+      <button class="btn btn--primary btn--small" id="endingDetailClose" type="button">知道了</button>
+    </div>
+  </div>
+
+  <!-- 角色详情：档案 / 回忆 / 日记 -->
+  <div class="character-detail" id="characterDetail" role="dialog" aria-modal="true" aria-labelledby="characterDetailName" hidden>
+    <div class="character-detail-card">
+      <button class="character-detail-close" id="characterDetailClose" type="button" aria-label="关闭">×</button>
+      <div class="character-detail-head">
+        <span class="character-detail-avatar">
+          <img id="characterDetailAvatar" alt="" />
+        </span>
+        <div class="character-detail-copy">
+          <p class="character-detail-eyebrow">CHARACTER FILE</p>
+          <h2 class="character-detail-name" id="characterDetailName"></h2>
+          <p class="character-detail-personality" id="characterDetailPersonality"></p>
+        </div>
+      </div>
+      <div class="character-detail-tabs" role="tablist" aria-label="角色详情页签">
+        <button class="character-detail-tab is-active" type="button" role="tab" data-detail-tab="profile" aria-selected="true">人物档案</button>
+        <button class="character-detail-tab" type="button" role="tab" data-detail-tab="memory" aria-selected="false">回忆收集</button>
+        <button class="character-detail-tab" type="button" role="tab" data-detail-tab="diary" aria-selected="false">心动日记</button>
+      </div>
+      <div class="character-detail-panel" id="characterDetailPanel"></div>
+    </div>
+  </div>
+
+  <!-- 场景回忆 / 收集回忆 CG 大图 -->
+  <div class="cg-detail" id="cgDetail" role="dialog" aria-modal="true" aria-labelledby="cgDetailTitle" hidden>
+    <div class="cg-detail-card">
+      <button class="cg-detail-close-btn" id="cgDetailCloseIcon" type="button" aria-label="关闭">×</button>
+      <div class="cg-detail-visual" id="cgDetailVisual">
+        <img class="cg-detail-avatar" id="cgDetailAvatar" alt="" hidden />
+        <span class="cg-detail-type" id="cgDetailType" hidden></span>
+        <span class="cg-detail-counter" id="cgDetailCounter" hidden></span>
+      </div>
+      <button class="cg-detail-nav cg-detail-nav--prev" id="cgDetailPrev" type="button" aria-label="上一张回忆" hidden>‹</button>
+      <button class="cg-detail-nav cg-detail-nav--next" id="cgDetailNext" type="button" aria-label="下一张回忆" hidden>›</button>
+      <div class="cg-detail-body">
+        <p class="cg-detail-eyebrow" id="cgDetailScene">MEMORY CG</p>
+        <h2 class="cg-detail-title" id="cgDetailTitle"></h2>
+        <p class="cg-detail-desc" id="cgDetailDesc"></p>
+        <button class="btn btn--primary btn--small" id="cgDetailClose" type="button">收下这张回忆</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 全局轻提示 -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <p style="padding: 24px; text-align: center;">本游戏需要启用 JavaScript 才能运行。</p>
+  </noscript>
+
+  <!-- 存储命名空间：必须最先加载，早于任何读取 localStorage 的业务脚本 -->
+  <script src="js/store.js"></script>
+
+  <!-- 首屏快速恢复登录态，避免已登录用户看到登录页闪烁 -->
+  <script>
+    (function () {
+      try {
+        let loggedIn = false;
+        try {
+          const storedUser = JSON.parse(localStorage.getItem('kcsj_auth_user') || 'null');
+          loggedIn = Boolean(storedUser && storedUser.user_id && localStorage.getItem('kcsj_auth_token'));
+        } catch (parseError) {
+          loggedIn = false;
+        }
+        const guest = sessionStorage.getItem('kcsj_guest_mode') === '1';
+        if (loggedIn || guest) {
+          document.getElementById('screen-auth').classList.remove('is-active');
+          document.getElementById('screen-menu').classList.add('is-active');
+        }
+      } catch (error) {
+        // 存储不可用时保持默认登录页
+      }
+    })();
+  </script>
+
+  <!-- 模块加载顺序：玩家 → 好感度 → 结局 → 短信 → 剧情 → 存档 → 页面交互 -->
+  <script src="js/player.js"></script>
+  <script src="js/date-utils.js"></script>
+  <script src="js/favor.js"></script>
+  <script src="js/ending.js"></script>
+  <script src="data/message_texts.js"></script>
+  <script src="js/message.js"></script>
+  <script src="js/date.js"></script>
+  <script src="data/daily_events.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/activity.js"></script>
+  <script src="data/diaries.js"></script>
+  <script src="js/diary.js"></script>
+  <script src="data/date_cgs.js"></script>
+  <script src="js/dateCG.js"></script>
+  <script src="data/memory_cgs.js"></script>
+  <script src="js/memoryCG.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/save.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/data-export.js"></script>
+  <script src="js/ui.js"></script>
+  <!-- 数据看板：Chart.js 走 CDN，不增加本地依赖 -->
+  <script src="https://cdn.bootcdn.net/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
+  <script src="js/dashboard.js" defer></script>
+  <div class="advisor-entry-wrap">
+    <a id="advisor-entry" href="http://localhost:8501" target="_blank" rel="noopener"
+       title="心动顾问（需先启动 assistant 目录下的 Streamlit 服务，端口 8501）">💗 心动顾问</a>
+    <span class="advisor-entry-hint">需先启动顾问服务（8501）</span>
+  </div>
+
+</body>
+</html>
